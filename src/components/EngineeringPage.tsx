@@ -26,7 +26,7 @@ export function EngineeringPage({
   const [laptopSize, setLaptopSize] = useState<'14"' | '16"' | '17"'>('16"');
   const [loadProfile, setLoadProfile] = useState<LoadProfile>('balanced');
 
-  const safeProducts = useMemo(
+  const safeProducts: Product[] = useMemo(
     () =>
       Array.isArray(products) && products.length > 0
         ? products
@@ -39,24 +39,24 @@ export function EngineeringPage({
     [safeProducts, laptopSize, loadProfile]
   );
 
-  const recommendedProduct = useMemo(
+  const recommendedProduct: Product | undefined = useMemo(
     () =>
-      safeProducts.find((p) => p.id === recommendation?.recommendedId) ??
+      safeProducts.find((p: Product) => p.id === recommendation?.recommendedId) ??
       safeProducts[0],
     [safeProducts, recommendation]
   );
 
-  const backpackLineup = useMemo(
-    () => safeProducts.filter((p) => p.category !== 'Accessories'),
+  const backpackLineup: Product[] = useMemo(
+    () => safeProducts.filter((p: Product) => p.category !== 'Accessories'),
     [safeProducts]
   );
 
-  const handleInspect = (product: Product) => {
+  const handleInspect = (product: Product): void => {
     console.log('EngineeringPage inspect:', product?.id);
     onInspectProduct?.(product);
   };
 
-  const handleAdd = (product: Product) => {
+  const handleAdd = (product: Product): void => {
     console.log('EngineeringPage addToCart:', product?.id);
     onAddToCart?.(product);
   };
@@ -423,7 +423,7 @@ export function EngineeringPage({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
-              {backpackLineup.map((pack) => (
+              {backpackLineup.map((pack: Product) => (
                 <tr key={pack.id} className="hover:bg-slate-50/70 transition-colors">
                   <td className="py-4 px-5 font-display font-semibold text-slate-950 whitespace-nowrap">
                     {pack.name}
@@ -445,3 +445,19 @@ export function EngineeringPage({
                   </td>
                   <td className="py-4 px-5 text-right whitespace-nowrap">
                     <button
+                      type="button"
+                      onClick={() => handleInspect(pack)}
+                      className="text-xs font-medium text-blue-600 hover:text-slate-950 transition-colors cursor-pointer"
+                    >
+                      Inspect
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
