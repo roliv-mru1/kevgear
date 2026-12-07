@@ -82,16 +82,16 @@ export function MaterialsPage({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
       <section className="border-b border-slate-200 pb-10 min-w-0">
         <div className="max-w-3xl min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
             kevgear Material Science
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 tracking-tight leading-tight">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 tracking-tight leading-tight break-words">
             Weather-Sealed Textiles Built for Four Years of Campus Wear
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed break-words">
             Every kevgear shell, zipper track, and microfleece laptop liner is selected using
             standardized abrasion, hydrostatic pressure, and cold-weather flex benchmarks.
           </p>
@@ -113,11 +113,11 @@ export function MaterialsPage({
           <div className="min-w-0">
             <h2
               id="textile-selector-heading"
-              className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight break-words"
             >
               Shell Fabric Spec Explorer
             </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-slate-600">
+            <p className="mt-1.5 text-sm sm:text-base text-slate-600 break-words">
               Select a nylon weave below to inspect laboratory resistance ratings and matching packs.
             </p>
           </div>
@@ -125,7 +125,7 @@ export function MaterialsPage({
           <div
             role="tablist"
             aria-label="Shell textile weave selector"
-            className="flex items-center gap-2 overflow-x-auto pb-1 min-w-0"
+            className="flex flex-wrap sm:flex-nowrap items-center gap-2 overflow-x-auto pb-1 min-w-0"
           >
             {TEXTILE_SPECS.map((spec) => {
               const active = spec.id === activeTextile.id;
@@ -165,12 +165,12 @@ export function MaterialsPage({
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0"
         >
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 min-w-0">
+          <div className="lg:col-span-7 w-full bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 min-w-0">
             <div className="min-w-0">
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950 break-words">
                 {activeTextile.title}
               </h3>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed break-words">
                 {activeTextile.summary}
               </p>
             </div>
@@ -180,7 +180,7 @@ export function MaterialsPage({
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Weave &amp; Mass
                 </dt>
-                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950">
+                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950 break-words">
                   {activeTextile.denier}
                 </dd>
               </div>
@@ -188,7 +188,7 @@ export function MaterialsPage({
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Abrasion Resistance
                 </dt>
-                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950">
+                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950 break-words">
                   {activeTextile.abrasionCycles}
                 </dd>
               </div>
@@ -196,7 +196,7 @@ export function MaterialsPage({
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Hydrostatic Head
                 </dt>
-                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950">
+                <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-950 break-words">
                   {activeTextile.hydrostaticHead}
                 </dd>
               </div>
@@ -204,7 +204,7 @@ export function MaterialsPage({
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Surface Finish
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-slate-900">
+                <dd className="mt-1 text-sm font-medium text-slate-900 break-words">
                   {activeTextile.coating}
                 </dd>
               </div>
@@ -214,18 +214,18 @@ export function MaterialsPage({
               <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Recommended Use Case
               </span>
-              <p className="mt-1 text-sm text-slate-700">{activeTextile.bestFor}</p>
+              <p className="mt-1 text-sm text-slate-700 break-words">{activeTextile.bestFor}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-4 min-w-0">
-            <h3 className="font-display text-lg font-semibold text-slate-950">
+          <div className="lg:col-span-5 w-full space-y-4 min-w-0">
+            <h3 className="font-display text-lg font-semibold text-slate-950 break-words">
               Built With {activeTextile.label}
             </h3>
             {matchingProducts.map((product) => (
               <div
                 key={product.id}
-                className="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4 min-w-0"
+                className="w-full bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4 min-w-0"
               >
                 <div className="w-20 h-24 rounded-lg overflow-hidden bg-slate-100 shrink-0">
                   <ProductImage
@@ -243,7 +243,7 @@ export function MaterialsPage({
                       {formatCurrency(product.price)}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono tabular-nums text-xs text-slate-500">
+                  <p className="mt-1 font-mono tabular-nums text-xs text-slate-500 truncate">
                     {product.capacityL}L · {product.weatherRating}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -272,10 +272,10 @@ export function MaterialsPage({
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-slate-200 min-w-0">
         <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <Droplets className="w-5 h-5 text-blue-600" aria-hidden="true" />
-          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
+          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950 break-words">
             Reverse-Coil AquaGuard Tracks
           </h3>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed break-words">
             Polyurethane-laminated YKK #8 zippers seal main laptop openings against sideways quad
             rain without snagging around tight upper bag corners.
           </p>
@@ -283,10 +283,10 @@ export function MaterialsPage({
 
         <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <ShieldCheck className="w-5 h-5 text-blue-600" aria-hidden="true" />
-          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
+          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950 break-words">
             Brushed Microfleece Sleeve Liner
           </h3>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed break-words">
             Non-abrasive 210gsm fleece interior protects anodized laptop lids from grit, paired with
             closed-cell EVA foam along all four perimeter rails.
           </p>
@@ -294,10 +294,10 @@ export function MaterialsPage({
 
         <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <Layers className="w-5 h-5 text-blue-600" aria-hidden="true" />
-          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
+          <h3 className="mt-4 font-display text-lg font-semibold text-slate-950 break-words">
             Bar-Tacked Load Anchors
           </h3>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed break-words">
             Shoulder straps, haul handles, and compression webbing receive 42-stitch box-X bar-tack
             reinforcement tested to <span className="font-mono tabular-nums">35 kg</span> static
             pull force.
