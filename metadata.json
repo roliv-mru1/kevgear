@@ -1,0 +1,6 @@
+{
+  "name": "kevgear",
+  "description": "kevgear — Technical backpack and carry equipment e-commerce simulation storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
