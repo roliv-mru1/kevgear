@@ -318,26 +318,22 @@ export default function App() {
               )}
 
               {currentPage === 'terms' && (
-                <>
-                  <TermsPage
-                    onBackToCatalog={() => handleNavigate('store')}
-                    onOpenCustomerService={() => handleNavigate('customer-service')}
-                  />
-                  <Footer onNavigate={handleNavigate} />
-                </>
+                <TermsPage
+                  onBackToCatalog={() => handleNavigate('store')}
+                  onOpenCustomerService={() => handleNavigate('customer-service')}
+                />
               )}
 
               {currentPage === 'customer-service' && (
-                <>
-                  <CustomerServicePage
-                    onBackToCatalog={() => handleNavigate('store')}
-                    onOpenTerms={() => handleNavigate('terms')}
-                  />
-                  <Footer onNavigate={handleNavigate} />
-                </>
+                <CustomerServicePage
+                  onBackToCatalog={() => handleNavigate('store')}
+                  onOpenTerms={() => handleNavigate('terms')}
+                />
               )}
             </motion.div>
           </main>
+
+          <Footer onNavigate={handleNavigate} />
 
           <SpecsModal
             product={inspectedState?.product ?? null}
