@@ -34,6 +34,13 @@ import {
   updateCartQuantity,
 } from './utils/storeLogic';
 
+declare global {
+  interface Window {
+    __kevgearAddToCart?: (product: Product, color?: ColorName) => void;
+    __kevgearInspectProduct?: (product: Product, color?: ColorName) => void;
+  }
+}
+
 const MOBILE_PAGE_LINKS: Array<{ page: StorePage; label: string }> = [
   { page: 'store', label: 'Backpacks' },
   { page: 'materials', label: 'Materials' },
@@ -175,6 +182,21 @@ export default function App() {
     setIsCartOpen(true);
   }
 
+  function handleInspectProduct(product: Product, color?: ColorName) {
+    console.log('App onInspectProduct received:', product?.id, color);
+    setInspectedState({ product, color });
+  }
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.__kevgearAddToCart = handleAddToCart;
+    window.__kevgearInspectProduct = handleInspectProduct;
+    return () => {
+      delete window.__kevgearAddToCart;
+      delete window.__kevgearInspectProduct;
+    };
+  });
+
   function handleUpdateQuantity(productId: string, color: ColorName, delta: number) {
     setCartItems((prev) => updateCartQuantity(prev, productId, color, delta));
   }
@@ -261,10 +283,7 @@ export default function App() {
                     featuredProduct: BACKPACK_PRODUCTS[1],
                     products: BACKPACK_PRODUCTS,
                     onAddToCart: handleAddToCart,
-                    onInspectProduct: (product: Product, color?: ColorName) => {
-                      console.log('App onInspectProduct received:', product?.id, color);
-                      setInspectedState({ product, color });
-                    },
+                    onInspectProduct: handleInspectProduct,
                     onShopBackpacks: handleShopBackpacks,
                     onBackToCatalog: () => handleNavigate('store'),
                     onNavigate: handleNavigate,
@@ -281,9 +300,7 @@ export default function App() {
                   sortBy={sortBy}
                   onChangeSort={setSortBy}
                   onAddToCart={handleAddToCart}
-                  onInspectProduct={(product, color) =>
-                    setInspectedState({ product, color })
-                  }
+                  onInspectProduct={handleInspectProduct}
                 />
               )}
 
