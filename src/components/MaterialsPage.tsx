@@ -82,9 +82,9 @@ export function MaterialsPage({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14">
-      <section className="border-b border-slate-200 pb-10">
-        <div className="max-w-3xl">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
+      <section className="border-b border-slate-200 pb-10 min-w-0">
+        <div className="max-w-3xl min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
             kevgear Material Science
           </p>
@@ -108,9 +108,9 @@ export function MaterialsPage({
         </div>
       </section>
 
-      <section aria-labelledby="textile-selector-heading" className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
+      <section aria-labelledby="textile-selector-heading" className="space-y-6 min-w-0">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 min-w-0">
+          <div className="min-w-0">
             <h2
               id="textile-selector-heading"
               className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight"
@@ -125,7 +125,7 @@ export function MaterialsPage({
           <div
             role="tablist"
             aria-label="Shell textile weave selector"
-            className="flex items-center gap-2 overflow-x-auto pb-1"
+            className="flex items-center gap-2 overflow-x-auto pb-1 min-w-0"
           >
             {TEXTILE_SPECS.map((spec) => {
               const active = spec.id === activeTextile.id;
@@ -163,10 +163,10 @@ export function MaterialsPage({
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0"
         >
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-            <div>
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 min-w-0">
+            <div className="min-w-0">
               <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950">
                 {activeTextile.title}
               </h3>
@@ -176,7 +176,7 @@ export function MaterialsPage({
             </div>
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 min-w-0">
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Weave &amp; Mass
                 </dt>
@@ -184,7 +184,7 @@ export function MaterialsPage({
                   {activeTextile.denier}
                 </dd>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 min-w-0">
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Abrasion Resistance
                 </dt>
@@ -192,7 +192,7 @@ export function MaterialsPage({
                   {activeTextile.abrasionCycles}
                 </dd>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 min-w-0">
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Hydrostatic Head
                 </dt>
@@ -200,7 +200,7 @@ export function MaterialsPage({
                   {activeTextile.hydrostaticHead}
                 </dd>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 min-w-0">
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Surface Finish
                 </dt>
@@ -210,7 +210,7 @@ export function MaterialsPage({
               </div>
             </dl>
 
-            <div className="pt-4 border-t border-slate-100">
+            <div className="pt-4 border-t border-slate-100 min-w-0">
               <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Recommended Use Case
               </span>
@@ -218,14 +218,14 @@ export function MaterialsPage({
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 space-y-4 min-w-0">
             <h3 className="font-display text-lg font-semibold text-slate-950">
               Built With {activeTextile.label}
             </h3>
             {matchingProducts.map((product) => (
               <div
                 key={product.id}
-                className="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4"
+                className="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4 min-w-0"
               >
                 <div className="w-20 h-24 rounded-lg overflow-hidden bg-slate-100 shrink-0">
                   <ProductImage
@@ -246,7 +246,7 @@ export function MaterialsPage({
                   <p className="mt-1 font-mono tabular-nums text-xs text-slate-500">
                     {product.capacityL}L · {product.weatherRating}
                   </p>
-                  <div className="mt-3 flex items-center gap-2">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onInspectProduct(product)}
@@ -269,8 +269,8 @@ export function MaterialsPage({
         </motion.div>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-slate-200">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-slate-200 min-w-0">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <Droplets className="w-5 h-5 text-blue-600" aria-hidden="true" />
           <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
             Reverse-Coil AquaGuard Tracks
@@ -281,7 +281,7 @@ export function MaterialsPage({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <ShieldCheck className="w-5 h-5 text-blue-600" aria-hidden="true" />
           <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
             Brushed Microfleece Sleeve Liner
@@ -292,7 +292,7 @@ export function MaterialsPage({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 min-w-0">
           <Layers className="w-5 h-5 text-blue-600" aria-hidden="true" />
           <h3 className="mt-4 font-display text-lg font-semibold text-slate-950">
             Bar-Tacked Load Anchors
