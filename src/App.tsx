@@ -170,6 +170,7 @@ export default function App() {
   }
 
   function handleAddToCart(product: Product, color?: ColorName) {
+    console.log('App handleAddToCart received:', product?.id, color);
     setCartItems((prev) => addToCart(prev, product, color, 1));
     setIsCartOpen(true);
   }
@@ -260,8 +261,10 @@ export default function App() {
                     featuredProduct: BACKPACK_PRODUCTS[1],
                     products: BACKPACK_PRODUCTS,
                     onAddToCart: handleAddToCart,
-                    onInspectProduct: (product: Product, color?: ColorName) =>
-                      setInspectedState({ product, color }),
+                    onInspectProduct: (product: Product, color?: ColorName) => {
+                      console.log('App onInspectProduct received:', product?.id, color);
+                      setInspectedState({ product, color });
+                    },
                     onShopBackpacks: handleShopBackpacks,
                     onBackToCatalog: () => handleNavigate('store'),
                     onNavigate: handleNavigate,
