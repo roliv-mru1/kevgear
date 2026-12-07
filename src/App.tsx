@@ -219,8 +219,8 @@ export default function App() {
   return (
     <PlasmicRootProvider loader={PLASMIC}>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-          <div className="sticky top-0 z-40">
+        <div className="min-h-screen w-full max-w-full flex flex-col bg-slate-50 text-slate-900">
+          <div className="sticky top-0 z-40 w-full">
             <DemoBanner />
             <Header
               cartCount={itemCount}
@@ -228,11 +228,23 @@ export default function App() {
               onNavigate={handleNavigate}
               onOpenCart={() => setIsCartOpen(true)}
             />
+            <div className="w-full bg-blue-50 border-b border-blue-100 px-4 py-1.5 text-center">
+              <p className="text-xs sm:text-sm font-medium text-slate-900">
+                <span className="inline-block font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded mr-2">
+                  Student Sale
+                </span>
+                Save <span className="font-semibold text-blue-700">15%</span> on campus backpacks with code{' '}
+                <span className="font-mono font-semibold bg-white border border-blue-200 px-1.5 py-0.5 rounded text-slate-950">
+                  STUDENT15
+                </span>{' '}
+                <span className="text-slate-500 text-xs">(Demo)</span>
+              </p>
+            </div>
           </div>
 
           <nav
             aria-label="Mobile page navigation"
-            className="md:hidden bg-white border-b border-slate-200 px-4 py-2 flex items-center gap-2 overflow-x-auto"
+            className="md:hidden w-full bg-white border-b border-slate-200 px-4 py-2 flex items-center gap-2 overflow-x-auto"
           >
             {MOBILE_PAGE_LINKS.map((item) => {
               const active = currentPage === item.page;
@@ -266,7 +278,7 @@ export default function App() {
             })}
           </nav>
 
-          <main className="flex-1 overflow-x-hidden">
+          <main className="flex-1 w-full max-w-full min-w-0 overflow-x-hidden">
             <motion.div
               key={currentPage}
               custom={pageDirection}
@@ -275,6 +287,7 @@ export default function App() {
               animate="center"
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               data-testid={`page-view-${currentPage}`}
+              className="w-full max-w-full min-w-0"
             >
               {plasmicPageName && (
                 <PlasmicComponent
