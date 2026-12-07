@@ -62,7 +62,7 @@ export function EngineeringPage({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 overflow-x-hidden">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
       <section className="border-b border-slate-200 pb-10 min-w-0">
         <div className="max-w-3xl min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
@@ -239,7 +239,7 @@ export function EngineeringPage({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 min-w-0">
             <svg
               viewBox="0 0 540 300"
               role="img"
@@ -409,7 +409,7 @@ export function EngineeringPage({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+        <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto min-w-0">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -444,13 +444,22 @@ export function EngineeringPage({
                     {pack.weatherRating}
                   </td>
                   <td className="py-4 px-5 text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => handleInspect(pack)}
-                      className="text-xs font-medium text-blue-600 hover:text-slate-950 transition-colors cursor-pointer"
-                    >
-                      Inspect
-                    </button>
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleInspect(pack)}
+                        className="px-3 py-1.5 text-xs font-medium text-slate-900 border border-slate-300 hover:border-slate-950 rounded-md transition-colors cursor-pointer"
+                      >
+                        Inspect
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAdd(pack)}
+                        className="px-3 py-1.5 text-xs font-medium bg-slate-950 hover:bg-blue-600 text-white rounded-md transition-colors cursor-pointer"
+                      >
+                        Add
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
