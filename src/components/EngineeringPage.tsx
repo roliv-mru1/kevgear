@@ -62,7 +62,7 @@ export function EngineeringPage({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 min-w-0">
       <section className="border-b border-slate-200 pb-10 min-w-0">
         <div className="max-w-3xl min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
@@ -83,7 +83,7 @@ export function EngineeringPage({
         aria-labelledby="fit-calculator-heading"
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0"
       >
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 min-w-0">
+        <div className="lg:col-span-6 w-full bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 min-w-0">
           <div className="min-w-0">
             <h2
               id="fit-calculator-heading"
@@ -228,7 +228,7 @@ export function EngineeringPage({
           )}
         </div>
 
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 min-w-0">
+        <div className="lg:col-span-6 w-full bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 min-w-0">
           <div className="min-w-0">
             <h2 className="font-display text-2xl font-bold text-slate-950 break-words">
               Cross-Section Architecture
@@ -239,12 +239,14 @@ export function EngineeringPage({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 min-w-0">
+          <div className="w-full max-w-full overflow-hidden bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-6 min-w-0">
             <svg
               viewBox="0 0 540 300"
+              width="100%"
+              height="auto"
+              style={{ width: '100%', maxWidth: '100%', height: 'auto', display: 'block' }}
               role="img"
               aria-label="Cutaway engineering diagram showing suspended laptop sleeve and contoured EVA spine support"
-              className="w-full h-auto"
             >
               <rect x="0" y="0" width="540" height="300" rx="8" fill="#F8FAFC" />
 
@@ -409,7 +411,7 @@ export function EngineeringPage({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto min-w-0">
+        <div className="w-full bg-white border border-slate-200 rounded-xl overflow-x-auto min-w-0">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
