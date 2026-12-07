@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
+import { BACKPACK_PRODUCTS } from '../data/products';
 import { LoadProfile, Product } from '../types/store';
 import { formatCurrency, recommendPackEngineering } from '../utils/storeLogic';
 
@@ -26,7 +27,10 @@ export function EngineeringPage({
   const [loadProfile, setLoadProfile] = useState<LoadProfile>('balanced');
 
   const safeProducts = useMemo(
-    () => (Array.isArray(products) ? products : []),
+    () =>
+      Array.isArray(products) && products.length > 0
+        ? products
+        : BACKPACK_PRODUCTS,
     [products]
   );
 
@@ -46,6 +50,16 @@ export function EngineeringPage({
     () => safeProducts.filter((p) => p.category !== 'Accessories'),
     [safeProducts]
   );
+
+  const handleInspect = (product: Product) => {
+    console.log('EngineeringPage inspect:', product?.id);
+    onInspectProduct?.(product);
+  };
+
+  const handleAdd = (product: Product) => {
+    console.log('EngineeringPage addToCart:', product?.id);
+    onAddToCart?.(product);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14 overflow-x-hidden">
@@ -196,14 +210,14 @@ export function EngineeringPage({
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => onInspectProduct?.(recommendedProduct)}
+                  onClick={() => handleInspect(recommendedProduct)}
                   className="px-4 py-2 text-sm font-medium border border-slate-300 hover:border-slate-950 text-slate-950 bg-white rounded-lg transition-colors cursor-pointer min-h-[40px]"
                 >
                   Inspect Full Specs
                 </button>
                 <button
                   type="button"
-                  onClick={() => onAddToCart?.(recommendedProduct)}
+                  onClick={() => handleAdd(recommendedProduct)}
                   className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-slate-950 hover:bg-blue-600 text-white rounded-lg transition-colors cursor-pointer min-h-[40px]"
                 >
                   <span>Add Recommended Pack</span>
@@ -431,19 +445,3 @@ export function EngineeringPage({
                   </td>
                   <td className="py-4 px-5 text-right whitespace-nowrap">
                     <button
-                      type="button"
-                      onClick={() => onInspectProduct?.(pack)}
-                      className="text-xs font-medium text-blue-600 hover:text-slate-950 transition-colors cursor-pointer"
-                    >
-                      Inspect
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  );
-}
