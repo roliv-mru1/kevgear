@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { PointerEvent, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Plus, Star, X } from 'lucide-react';
+import { Check, Plus, RotateCw, Star, X } from 'lucide-react';
 import { ColorName, Product } from '../types/store';
 import { formatCurrency, getProductImageForColor } from '../utils/storeLogic';
 import { ProductImage } from './ProductImage';
@@ -21,12 +21,22 @@ export function SpecsModal({
   const [selectedColor, setSelectedColor] = useState<ColorName>(
     initialColor ?? product?.colors[0].name ?? 'Matte Black'
   );
+  const [angleDeg, setAngleDeg] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const dragStartXRef = useRef<number | null>(null);
+  const startAngleRef = useRef<number>(0);
 
   useEffect(() => {
     if (product) {
       setSelectedColor(initialColor ?? product.colors[0].name);
+      setAngleDeg(0);
     }
   }, [product, initialColor]);
+
+  useEffect(() => {
+    setAngleDeg(0);
+  }, [selectedColor]);
 
   useEffect(() => {
     if (!product) return;
@@ -43,6 +53,32 @@ export function SpecsModal({
   const activeColorOption = product
     ? product.colors.find((c) => c.name === selectedColor) ?? product.colors[0]
     : undefined;
+
+  const positiveAngle = ((angleDeg % 360) + 360) % 360;
+  const normalizedAngle = ((((angleDeg + 180) % 360) + 360) % 360) - 180;
+  const tiltY = (normalizedAngle / 180) * 18;
+  const shiftX = (normalizedAngle / 180) * 8;
+
+  function handlePointerDown(e: PointerEvent<HTMLDivElement>) {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    dragStartXRef.current = e.clientX;
+    startAngleRef.current = angleDeg;
+  }
+
+  function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
+    if (!isDragging || dragStartXRef.current === null) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    setAngleDeg(startAngleRef.current + deltaX * 1.2);
+  }
+
+  function handlePointerUp(e: PointerEvent<HTMLDivElement>) {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setIsDragging(false);
+    dragStartXRef.current = null;
+  }
 
   return (
     <AnimatePresence>
@@ -86,29 +122,73 @@ export function SpecsModal({
             <div className="overflow-y-auto p-6 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 <div className="md:col-span-5">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9, rotate: -1.5 }}
-                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.05 }}
-                    className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={`${product.id}-${selectedColor}`}
-                        initial={{ opacity: 0.45, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0.45, scale: 1.02 }}
-                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="w-full h-full"
-                      >
-                        <ProductImage
-                          src={activeImageSrc}
-                          alt={`${product.name} in ${selectedColor}`}
-                          className="w-full h-full object-cover"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.div>
+                  <div className="space-y-2.5 select-none">
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9, rotate: -1.5 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.05 }}
+                      onPointerDown={handlePointerDown}
+                      onPointerMove={handlePointerMove}
+                      onPointerUp={handlePointerUp}
+                      onPointerCancel={handlePointerUp}
+                      role="group"
+                      aria-label={`Interactive 360 view for ${product.name} in ${selectedColor}. Drag horizontally or use the angle slider below.`}
+                      style={{
+                        touchAction: 'pan-y',
+                        perspective: '900px',
+                      }}
+                      className={`relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 ${
+                        isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                      }`}
+                    >
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={`${product.id}-${selectedColor}`}
+                          initial={{ opacity: 0.45, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0.45, scale: 1.02 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="w-full h-full"
+                        >
+                          <div
+                            style={{
+                              transform: `rotateY(${tiltY}deg) translateX(${shiftX}%) scale(${isDragging ? 1.03 : 1})`,
+                              transition: isDragging ? 'none' : 'transform 160ms ease-out',
+                            }}
+                            className="w-full h-full"
+                          >
+                            <ProductImage
+                              src={activeImageSrc}
+                              alt={`${product.name} in ${selectedColor} — ${Math.round(positiveAngle)}° view`}
+                              className="w-full h-full object-cover pointer-events-none"
+                            />
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+
+                      <div className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-slate-950/75 text-white px-2.5 py-1 text-[11px] font-mono backdrop-blur-xs">
+                        <RotateCw className="w-3 h-3 text-blue-400" aria-hidden="true" />
+                        <span>
+                          {isDragging ? 'Dragging' : 'Drag or slide'} · {Math.round(positiveAngle)}°
+                        </span>
+                      </div>
+                    </motion.div>
+
+                    <div className="flex items-center gap-2.5 px-1">
+                      <span className="text-[11px] font-mono text-slate-500 shrink-0">0°</span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={360}
+                        step={1}
+                        value={Math.round(positiveAngle)}
+                        onChange={(e) => setAngleDeg(Number(e.target.value))}
+                        aria-label={`Rotate ${product.name} angle`}
+                        className="w-full accent-blue-600 cursor-pointer"
+                      />
+                      <span className="text-[11px] font-mono text-slate-500 shrink-0">360°</span>
+                    </div>
+                  </div>
 
                   {activeColorOption && (
                     <div className="mt-3 px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
